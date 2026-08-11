@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RADAR — by twagirumukiza</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><div><h1>RADAR</h1><p>Défends le centre du radar.</p></div>
+  <button id="sound" class="icon">🔊</button></header>
+
+  <section id="home" class="panel">
+    <div class="scope mini"><div class="sweep"><div class="sweep-trail"></div><div class="sweep-flame"></div><div class="sweep-line"></div></div><i></i><i></i><i></i></div>
+    <h2>MISSION DE DÉTECTION</h2>
+    <p>Les contacts progressent vers le centre. Détruis les rouges avant l’impact. Dès le niveau 3, certains contacts verts s’identifient en rouge ou jaune : <b>rouge = détruire</b>, <b>jaune = ne pas tirer</b>.</p>
+    <div class="row">
+      <label>Difficulté<select id="difficulty"><option value="easy">Facile</option><option value="normal" selected>Normal</option><option value="hard">Difficile</option></select></label>
+    </div>
+    <div class="mode-actions">
+  <button id="start" class="primary mode-main">▶ JOUER</button>
+  <button id="trainingBtn" class="training-main" type="button">🎯 ENTRAÎNEMENT<br><small>Tester l’arsenal librement</small></button>
+<button id="freeBtn" class="free-main" type="button">⚙ MODE LIBRE<br><small>Régler la génération des armes</small></button>
+</div>
+
+    
+
+  </section>
+
+  <section id="game" hidden>
+    <div id="modeBadge" class="mode-badge" hidden>ENTRAÎNEMENT</div>
+    <div class="hud"><span>NIVEAU <b id="level">1</b></span><span>SCORE <b id="score">0</b></span><span>BASE <b id="lives">♥♥♥</b></span><span>ENNEMIS <b id="remaining">0</b></span></div>
+<div class="arsenal">
+<button id="weaponEmp" class="weapon"><span>◉</span><small>ONDE EM</small><b id="empCount">0</b><div class="regen"><i id="empRegen"></i><em id="empPct">0%</em></div></button>
+<button id="weaponCluster" class="weapon"><span>✣</span><small>SOUS-MUNITIONS</small><b id="clusterCount">0</b><div class="regen"><i id="clusterRegen"></i><em id="clusterPct">0%</em></div></button>
+<button id="weaponBlue" class="weapon"><span>●</span><small>BOULE BLEUE</small><b id="blueCount">0</b><div class="regen"><i id="blueRegen"></i><em id="bluePct">0%</em></div></button>
+<button id="weaponBlack" class="weapon"><span>●</span><small>NOIRE</small><b id="blackCount">0</b><div class="regen"><i id="blackRegen"></i><em id="blackPct">0%</em></div></button>
+<button id="weaponAtomic" class="weapon"><span>☢</span><small>ATOMIQUE</small><b id="atomicCount">0</b><div class="regen"><i id="atomicRegen"></i><em id="atomicPct">0%</em></div></button>
+</div>
+    <div id="radar" class="scope">
+      <div class="grid"></div><div class="rings"></div><div id="sweep" class="sweep"><div class="sweep-trail"></div><div class="sweep-flame"></div><div class="sweep-line"></div></div>
+      <div class="cross x"></div><div class="cross y"></div><div class="center"></div>
+      <div id="contacts"></div>
+    </div>
+    <p id="status">SCAN EN COURS…</p>
+    <button id="quit">QUITTER</button>
+  </section>
+
+  <section id="freeSettings" class="free-settings" hidden>
+<h3>⚙ MODE LIBRE — GÉNÉRATION DES ARMES</h3>
+<p>Choisis le premier niveau d’apparition et la fréquence de chaque arme.</p>
+<div class="free-grid">
+<label>🟣 Sous-munitions <span>Début <input id="freeClusterStart" type="number" min="1" max="99" value="3"></span><span>Tous les <input id="freeClusterFreq" type="number" min="1" max="99" value="3"> niveaux</span></label>
+<label>🔵 Boule bleue <span>Début <input id="freeBlueStart" type="number" min="1" max="99" value="4"></span><span>Tous les <input id="freeBlueFreq" type="number" min="1" max="99" value="4"> niveaux</span></label>
+<label>🟢 Onde EM <span>Début <input id="freeEmpStart" type="number" min="1" max="99" value="5"></span><span>Tous les <input id="freeEmpFreq" type="number" min="1" max="99" value="5"> niveaux</span></label>
+<label>⚫ Arme noire <span>Début <input id="freeBlackStart" type="number" min="1" max="99" value="7"></span><span>Tous les <input id="freeBlackFreq" type="number" min="1" max="99" value="7"> niveaux</span></label>
+<label>⚪ Atomique <span>Début <input id="freeAtomicStart" type="number" min="1" max="99" value="8"></span><span>Tous les <input id="freeAtomicFreq" type="number" min="1" max="99" value="8"> niveaux</span></label>
+</div>
+<button id="launchFree" class="primary" type="button">LANCER LE MODE LIBRE</button>
+</section>
+<section id="records" class="records-panel">
+  <button id="recordsToggle" class="records-title" type="button">🏆 RECORDS <span>⌄</span></button>
+  <div id="recordsBody" class="records-body">
+    <div><small>MEILLEUR SCORE</small><b id="bestScore">0</b></div>
+    <div><small>MEILLEUR NIVEAU</small><b id="bestLevel">1</b></div>
+    <div><small>DERNIER SCORE</small><b id="lastScore">0</b></div>
+    <div><small>DERNIER NIVEAU</small><b id="lastLevel">1</b></div>
+    <div><small>MENACES DÉTRUITES (TOTAL)</small><b id="totalKills">0</b></div>
+    <div><small>PARTIES JOUÉES</small><b id="gamesPlayed">0</b></div>
+
+    <div class="record-detail-title">📡 STATISTIQUES DU MEILLEUR SCORE</div>
+    <div><small>MENACES DÉTRUITES</small><b id="recordKills">0</b></div>
+    <div><small>IMPACTS AU CENTRE</small><b id="recordImpacts">0</b></div>
+    <div><small>AMIS TOUCHÉS</small><b id="recordFriendlyFire">0</b></div>
+    <div><small>PRÉCISION MANUELLE</small><b id="recordAccuracy">0%</b></div>
+
+    <div class="record-detail-title">🎯 ARMES TIRÉES</div>
+    <div><small>🟢 ONDE EM</small><b id="recordShotEmp">0</b></div>
+    <div><small>🟣 SOUS-MUNITIONS</small><b id="recordShotCluster">0</b></div>
+    <div><small>🔵 BOULE BLEUE</small><b id="recordShotBlue">0</b></div>
+    <div><small>⚫ ARME NOIRE</small><b id="recordShotBlack">0</b></div>
+    <div><small>⚪ ATOMIQUE</small><b id="recordShotAtomic">0</b></div>
+    <div><small>TOTAL ARMES</small><b id="recordShotsTotal">0</b></div>
+
+    <div class="record-detail-title">💥 MENACES DÉTRUITES PAR ARME</div>
+    <div><small>🟢 ONDE EM</small><b id="recordKillEmp">0</b></div>
+    <div><small>🟣 SOUS-MUNITIONS</small><b id="recordKillCluster">0</b></div>
+    <div><small>🔵 BOULE BLEUE</small><b id="recordKillBlue">0</b></div>
+    <div><small>⚫ ARME NOIRE</small><b id="recordKillBlack">0</b></div>
+    <div><small>⚪ ATOMIQUE</small><b id="recordKillAtomic">0</b></div>
+    <div><small>🎯 TIR MANUEL</small><b id="recordKillManual">0</b></div>
+
+    <div class="record-detail-title">⚙ EFFICACITÉ</div>
+    <div><small>ARME LA + EFFICACE</small><b id="recordBestWeapon">—</b></div>
+    <div><small>DESTRUCTIONS / ARME</small><b id="recordEfficiency">0.00</b></div>
+
+    <div class="record-actions">
+      <button id="exportBestRun" type="button">⬇ EXPORTER (JSON)</button>
+      <button id="importBestRunBtn" type="button">⬆ IMPORTER (JSON)</button>
+      <button id="resetBestRun" type="button" class="danger">RÉINITIALISER CE RECORD</button>
+    </div>
+    <input id="importBestRunFile" type="file" accept="application/json" hidden>
+
+    <div class="record-detail-title">🕓 STATISTIQUES DE LA DERNIÈRE PARTIE</div>
+    <div><small>MENACES DÉTRUITES</small><b id="lastKills">0</b></div>
+    <div><small>IMPACTS AU CENTRE</small><b id="lastImpacts">0</b></div>
+    <div><small>AMIS TOUCHÉS</small><b id="lastFriendlyFire">0</b></div>
+    <div><small>PRÉCISION MANUELLE</small><b id="lastAccuracy">0%</b></div>
+
+    <div class="record-detail-title">🎯 ARMES TIRÉES</div>
+    <div><small>🟢 ONDE EM</small><b id="lastShotEmp">0</b></div>
+    <div><small>🟣 SOUS-MUNITIONS</small><b id="lastShotCluster">0</b></div>
+    <div><small>🔵 BOULE BLEUE</small><b id="lastShotBlue">0</b></div>
+    <div><small>⚫ ARME NOIRE</small><b id="lastShotBlack">0</b></div>
+    <div><small>⚪ ATOMIQUE</small><b id="lastShotAtomic">0</b></div>
+    <div><small>TOTAL ARMES</small><b id="lastShotsTotal">0</b></div>
+
+    <div class="record-detail-title">💥 MENACES DÉTRUITES PAR ARME</div>
+    <div><small>🟢 ONDE EM</small><b id="lastKillEmp">0</b></div>
+    <div><small>🟣 SOUS-MUNITIONS</small><b id="lastKillCluster">0</b></div>
+    <div><small>🔵 BOULE BLEUE</small><b id="lastKillBlue">0</b></div>
+    <div><small>⚫ ARME NOIRE</small><b id="lastKillBlack">0</b></div>
+    <div><small>⚪ ATOMIQUE</small><b id="lastKillAtomic">0</b></div>
+    <div><small>🎯 TIR MANUEL</small><b id="lastKillManual">0</b></div>
+
+    <div class="record-detail-title">⚙ EFFICACITÉ</div>
+    <div><small>ARME LA + EFFICACE</small><b id="lastBestWeapon">—</b></div>
+    <div><small>DESTRUCTIONS / ARME</small><b id="lastEfficiency">0.00</b></div>
+
+    <div class="record-actions">
+      <button id="exportLastRun" type="button">⬇ EXPORTER (JSON)</button>
+      <button id="importLastRunBtn" type="button">⬆ IMPORTER (JSON)</button>
+      <button id="resetLastRun" type="button" class="danger">RÉINITIALISER CETTE PARTIE</button>
+    </div>
+    <input id="importLastRunFile" type="file" accept="application/json" hidden>
+
+    <button id="resetRecords" type="button">RÉINITIALISER TOUT</button>
+  </div>
+</section>
+<dialog id="over"><h2>MISSION TERMINÉE</h2><p>Score : <b id="finalScore"></b><br>Niveau : <b id="finalLevel"></b></p><div class="actions"><button id="again" class="primary">REJOUER</button><button id="back">ACCUEIL</button></div></dialog>
+</main>
+<footer>by twagirumukiza</footer>
+<script src="script.js"></script>
+</body></html>
